@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHARM ME — กำไลอิตาลีชาร์มมี | MAKE YOUR STORY SHINE</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Prompt:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+            display: ['Syne', 'Prompt', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            pearl: '#FFF8FB',
+            coquette: {
+              light: '#FFD6EA',
+              pink: '#FFB3D9',
+              hot: '#FF5CA8',
+              berry: '#C2185B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-sans antialiased selection:bg-coquette-hot selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-20 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full px-4 sm:px-0"></div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-50 px-4 pt-3 pb-2">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2 group">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-coquette-hot to-coquette-pink flex items-center justify-center shadow-md group-hover:rotate-12 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 10.2c-1.8-2.8-5.5-5.2-8-3.5-2.2 1.5-1.5 5.4 1 6.8 1.9 1.1 4.8.4 6.2-1.1l-3.2 5.4 2.4 1.2 1.6-3.4 1.6 3.4 2.4-1.2-3.2-5.4c1.4 1.5 4.3 2.2 6.2 1.1 2.5-1.4 3.2-5.3 1-6.8-2.5-1.7-6.2.7-8 3.5z"/>
+          </svg>
+        </span>
+        <div class="leading-none">
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-chrome-pink">CHARM ME</span>
+          <span class="block text-[10px] font-medium tracking-widest text-coquette-berry/80 uppercase">Italian Charm</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="#home" class="hover:text-coquette-hot transition-colors">หน้าแรก</a>
+        <a href="#diy-studio" class="hover:text-coquette-hot transition-colors flex items-center gap-1">
+          <span>DIY ออกแบบเอง</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-bold bg-coquette-hot text-white rounded-full">HOT</span>
+        </a>
+        <a href="#shop" class="hover:text-coquette-hot transition-colors">สินค้าทั้งหมด</a>
+        <a href="#lookbook" class="hover:text-coquette-hot transition-colors">ลุคบุ๊ค</a>
+      </div>
+
+      <!-- Right Actions: Direct LINE OA + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button onclick="openGeneralLine()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 hover:bg-coquette-hot border border-coquette-pink text-coquette-berry hover:text-white font-semibold text-xs sm:text-sm shadow-sm transition-all cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#06C755] ring-2 ring-emerald-200"></span>
+          <span>แอด LINE สั่งซื้อ</span>
+          <span>💬</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full bg-white/80 border border-coquette-pink/50 text-coquette-berry" aria-label="เมนู">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-3xl p-4 flex flex-col gap-3 text-center font-medium text-slate-700">
+      <a href="#home" class="py-2 rounded-xl hover:bg-coquette-light/40" onclick="toggleMobileMenu()">หน้าแรก</a>
+      <a href="#diy-studio" class="py-2 rounded-xl hover:bg-coquette-light/40 text-coquette-hot font-semibold" onclick="toggleMobileMenu()">✨ DIY ออกแบบกำไลเอง</a>
+      <a href="#shop" class="py-2 rounded-xl hover:bg-coquette-light/40" onclick="toggleMobileMenu()">สินค้าทั้งหมด</a>
+      <a href="#lookbook" class="py-2 rounded-xl hover:bg-coquette-light/40" onclick="toggleMobileMenu()">ลุคบุ๊ค</a>
+      <a href="#promo" class="py-2 rounded-xl hover:bg-coquette-light/40" onclick="toggleMobileMenu()">โปรโมชัน</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative pt-8 pb-16 sm:pt-14 sm:pb-24 px-4 overflow-hidden">
+    <svg class="sparkle-float absolute top-10 left-[8%] w-8 h-8 text-coquette-hot/70 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+    </svg>
+    <svg class="sparkle-float-delay absolute bottom-16 right-[10%] w-10 h-10 text-coquette-pink pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Content -->
+      <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-coquette-pink shadow-sm text-xs sm:text-sm font-semibold text-coquette-berry">
+          <span>🎀 #1 Italian Charm ของชาว Gen Z</span>
+          <span class="w-2 h-2 rounded-full bg-coquette-hot animate-ping"></span>
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="font-display font-extrabold text-5xl sm:text-7xl tracking-tight text-chrome-pink leading-none">
+            CHARM ME
+          </h1>
+          <p class="font-serif italic text-lg sm:text-2xl text-coquette-berry/90 tracking-wide">
+            ✦ Make Your Story Shine ✦
+          </p>
+        </div>
+
+        <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          <strong class="text-coquette-berry">กำไลอิตาลีชาร์มมี</strong> — สตอรี่บนข้อมือที่คุณออกแบบเองได้ 100% ผลิตจากสแตนเลสแท้ 316L เงาวิบวับ กันน้ำ ไม่ลอกไม่ดำ แมตช์ได้ทุกลุคทั้ง Coquette, Y2K และ Cyber Chrome
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <a href="#diy-studio" class="btn-glossy w-full sm:w-auto px-7 py-4 rounded-full text-white font-semibold text-base flex items-center justify-center gap-2">
+            <span>✨ เริ่มออกแบบกำไลเอง (DIY Studio)</span>
+          </a>
+          <a href="#shop" class="w-full sm:w-auto px-7 py-4 rounded-full glass-panel hover:bg-white text-coquette-berry font-semibold text-base flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5">
+            <span>🛍️ ดูเซ็ตพร้อมใส่</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3 text-xs sm:text-sm text-slate-500 font-medium">
+          <span class="flex items-center gap-1.5">💎 316L Stainless Steel</span>
+          <span class="flex items-center gap-1.5">💧 ใส่อาบน้ำได้ 100%</span>
+          <span class="flex items-center gap-1.5">💬 สั่งง่ายผ่าน LINE OA</span>
+        </div>
+      </div>
+
+      <!-- Right 3D Interactive Showcase -->
+      <div class="lg:col-span-6 flex justify-center">
+        <div id="hero-tilt-card" class="tilt-card relative w-full max-w-lg glass-panel rounded-[2.25rem] p-6 sm:p-8">
+          <div class="absolute -top-4 -right-2 sm:-right-5 px-4 py-2 rounded-2xl bg-gradient-to-r from-coquette-hot to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg rotate-6 z-20">
+            💧 กันน้ำ 100% ไม่ลอก!
+          </div>
+          <div class="absolute -bottom-4 -left-2 sm:-left-5 px-4 py-2 rounded-2xl bg-white border-2 border-coquette-hot text-coquette-berry text-xs sm:text-sm font-bold shadow-lg -rotate-6 z-20">
+            ✨ เริ่มต้น ฿29 / ชิ้น
+          </div>
+
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-coquette-berry/70">Live 3D Preview</span>
+            <span class="px-2.5 py-1 rounded-full bg-coquette-light/70 text-coquette-berry text-xs font-semibold">Signature Stack</span>
+          </div>
+
+          <div class="space-y-4 py-4">
+            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-pink-100/70 via-white/80 to-pink-100/70 border border-white shadow-inner overflow-hidden">
+              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🎀</div>
+              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🍒</div>
+              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">💖</div>
+              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">⭐</div>
+              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🌸</div>
+              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🎀</div>
+            </div>
+
+            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-amber-50/80 via-white/80 to-amber-50/80 border border-white shadow-inner overflow-hidden translate-x-2">
+              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">C</div>
+              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">H</div>
+              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">A</div>
+              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">R</div>
+              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">M</div>
+              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center text-xl">🧿</div>
+            </div>
+
+            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-rose-100/70 via-white/80 to-rose-100/70 border border-white shadow-inner overflow-hidden -translate-x-2">
+              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🦋</div>
+              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">👑</div>
+              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🪩</div>
+              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🌹</div>
+              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🍀</div>
+              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🪐</div>
+            </div>
+          </div>
+
+          <p class="text-center text-xs text-slate-500 mt-4">
+            ✨ ออกแบบเสร็จกดส่งลายให้แอดมินทาง LINE OA ได้ทันที!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Scrolling Marquee Banner -->
+  <div class="w-full py-3.5 bg-gradient-to-r from-coquette-hot via-pink-400 to-coquette-berry text-white overflow-hidden shadow-md border-y border-white/40">
+    <div class="animate-marquee flex items-center gap-8 font-display font-bold text-sm sm:text-base tracking-wider uppercase whitespace-nowrap">
+      <span>✨ MAKE YOUR STORY SHINE</span>
+      <span>🎀 ITALIAN CHARM BRACELET</span>
+      <span>🍒 CUSTOMIZE YOUR VIBE</span>
+      <span>💎 316L STAINLESS STEEL กันน้ำ ไม่ลอกไม่ดำ</span>
+      <span>✨ MAKE YOUR STORY SHINE</span>
+      <span>🎀 ITALIAN CHARM BRACELET</span>
+      <span>🍒 CUSTOMIZE YOUR VIBE</span>
+      <span>💎 316L STAINLESS STEEL กันน้ำ ไม่ลอกไม่ดำ</span>
+    </div>
+  </div>
+
+  <!-- MAIN HIGHLIGHT: Interactive DIY Bracelet Studio -->
+  <section id="diy-studio" class="py-16 sm:py-24 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="inline-block px-4 py-1 rounded-full bg-coquette-light text-coquette-berry text-xs font-bold tracking-widest uppercase">
+          Interactive Customizer
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-800">
+          DIY <span class="text-chrome-pink">BRACELET STUDIO</span>
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          ลองจัดลายกำไลด้วยตัวเอง แล้วกดส่งลายที่ออกแบบไปให้แอดมินทาง LINE OA เพื่อสั่งทำได้เลย!
+        </p>
+      </div>
+
+      <div class="glass-panel rounded-[2rem] p-5 sm:p-8 space-y-7">
+        <!-- Top Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-coquette-pink/40">
+          <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-coquette-berry">1. เลือกสีสายกำไล (Base Metal)</label>
+            <div class="flex flex-wrap gap-2" id="metal-selector">
+              <button data-metal="silver" class="metal-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border-2 border-coquette-hot bg-white shadow-sm flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full metal-silver inline-block"></span> เงินเงา (Silver)
+              </button>
+              <button data-metal="gold" class="metal-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border-2 border-transparent bg-white/70 hover:bg-white flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full metal-gold inline-block"></span> ทอง (Gold)
+              </button>
+              <button data-metal="rosegold" class="metal-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border-2 border-transparent bg-white/70 hover:bg-white flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full metal-rosegold inline-block"></span> โรสโกลด์
+              </button>
+              <button data-metal="black" class="metal-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border-2 border-transparent bg-white/70 hover:bg-white flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full metal-black inline-block"></span> ดำด้าน (Cyber)
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-end gap-3">
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-coquette-berry block">ขนาดข้อมือ</label>
+              <div class="flex bg-white/80 rounded-full p-1 border border-coquette-pink/50" id="size-selector">
+                <button data-size="S (15cm)" class="size-btn px-3 py-1 rounded-full text-xs font-semibold text-slate-600 cursor-pointer">S 15cm</button>
+                <button data-size="M (17cm)" class="size-btn active px-3 py-1 rounded-full text-xs font-semibold bg-coquette-hot text-white shadow cursor-pointer">M 17cm</button>
+                <button data-size="L (19cm)" class="size-btn px-3 py-1 rounded-full text-xs font-semibold text-slate-600 cursor-pointer">L 19cm</button>
+              </div>
+            </div>
+
+            <button id="randomize-btn" class="px-4 py-2 rounded-full bg-coquette-light/80 hover:bg-coquette-pink/60 text-coquette-berry text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+              🎲 สุ่มลายสุดคิวท์
+            </button>
+            <button id="reset-btn" class="px-4 py-2 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-rose-500 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+              🗑️ ล้างทั้งหมด
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Bracelet Preview Strip -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="font-semibold text-slate-700">2. แตะช่องที่ต้องการใส่ชาร์ม (กำลังเลือกช่องที่ <strong id="active-slot-label" class="text-coquette-hot">1</strong> / 12)</span>
+            <span class="text-slate-500 hidden sm:inline">💡 คลิกซ้ำที่ช่องที่มีชาร์มเพื่อลบออก</span>
+          </div>
+
+          <div class="relative p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-pink-100/60 via-white/90 to-pink-100/60 border-2 border-white shadow-inner overflow-x-auto">
+            <div id="bracelet-strip" class="flex items-center justify-start sm:justify-center gap-1 min-w-max py-2 px-2">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Charm Picker Tray -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-coquette-berry">3. เลือกชาร์มที่ชอบ (฿29 - ฿49 / ชิ้น)</label>
+            <div class="flex flex-wrap gap-2" id="charm-tabs">
+              <button data-cat="coquette" class="charm-tab active px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-coquette-hot text-white shadow cursor-pointer">🎀 Coquette</button>
+              <button data-cat="y2k" class="charm-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/80 text-slate-700 hover:bg-coquette-light/50 cursor-pointer">🍒 Y2K & Cute</button>
+              <button data-cat="lucky" class="charm-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/80 text-slate-700 hover:bg-coquette-light/50 cursor-pointer">🧿 Lucky & Vibes</button>
+              <button data-cat="letters" class="charm-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/80 text-slate-700 hover:bg-coquette-light/50 cursor-pointer">🔤 ตัวอักษร A-Z</button>
+            </div>
+          </div>
+
+          <div id="charm-picker-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5 max-h-60 overflow-y-auto p-2 rounded-2xl bg-white/60 border border-coquette-pink/30">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Price Summary & Direct LINE Order Button -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-5 border-t border-coquette-pink/40">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm">
+            <div class="px-4 py-2 rounded-2xl bg-white/80 border border-coquette-pink/40">
+              <span class="text-slate-500">สายเปล่า:</span> <strong class="text-slate-800">฿159</strong>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-white/80 border border-coquette-pink/40">
+              <span class="text-slate-500">ชาร์ม (<span id="diy-charm-count">0</span> ชิ้น):</span> <strong id="diy-charm-cost" class="text-coquette-hot">฿0</strong>
+            </div>
+            <div class="px-5 py-2 rounded-2xl bg-coquette-light/60 border border-coquette-hot/40">
+              <span class="text-coquette-berry font-medium">ราคาประมาณการ:</span>
+              <strong id="diy-total-price" class="text-2xl font-display font-extrabold text-coquette-berry ml-1">฿159</strong>
+            </div>
+          </div>
+
+          <button id="order-diy-line-btn" onclick="orderDIYViaLine()" class="btn-glossy w-full md:w-auto px-8 py-4 rounded-full text-white font-bold text-base flex items-center justify-center gap-2 cursor-pointer">
+            <span>✨ สั่งทำลายนี้ผ่าน LINE OA</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers & Curated Shop Section -->
+  <section id="shop" class="py-16 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-coquette-hot">Curated Collection</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-800 mt-1">
+            สินค้าขายดี & <span class="text-chrome-pink">เซ็ตพร้อมใส่</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="shop-filters">
+          <button data-filter="all" class="shop-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-coquette-hot text-white shadow cursor-pointer">ทั้งหมด</button>
+          <button data-filter="sets" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-coquette-light/50 border border-coquette-pink/40 cursor-pointer">เซ็ตพร้อมใส่</button>
+          <button data-filter="charms" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-coquette-light/50 border border-coquette-pink/40 cursor-pointer">ชาร์มเดี่ยว</button>
+          <button data-filter="tools" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-coquette-light/50 border border-coquette-pink/40 cursor-pointer">สายเปล่า & เครื่องมือ</button>
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Scrapbook Lookbook / Vibe Gallery -->
+  <section id="lookbook" class="py-16 sm:py-24 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-coquette-hot">#CharmMeThailand #MakeYourStoryShine</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-800">
+          SCRAPBOOK <span class="text-chrome-pink">VIBE GALLERY</span>
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">รีวิวจึ้งๆ จากชาวชาร์มมี ที่ออกแบบและแมตช์กำไลในแบบของตัวเอง</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <div class="stamp-card -rotate-2 hover:rotate-0 transition-transform duration-300">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-200 text-amber-900 text-xs font-bold shadow">📌 Coquette Girl</div>
+          <div class="rounded-xl bg-gradient-to-br from-pink-100 to-rose-50 p-6 flex flex-col items-center justify-center min-h-[180px] gap-3">
+            <div class="flex gap-1">
+              <div class="charm-link metal-silver w-10 h-12 flex items-center justify-center text-lg">🎀</div>
+              <div class="charm-link metal-silver w-10 h-12 flex items-center justify-center text-lg">💖</div>
+              <div class="charm-link metal-silver w-10 h-12 flex items-center justify-center text-lg">🌸</div>
+              <div class="charm-link metal-silver w-10 h-12 flex items-center justify-center text-lg">🎀</div>
+            </div>
+            <span class="text-xs font-semibold text-coquette-berry bg-white/80 px-3 py-1 rounded-full">Silver Coquette Stack</span>
+          </div>
+          <div class="pt-4 px-2 space-y-1.5">
+            <p class="text-sm text-slate-700 font-medium">"ใส่โดนน้ำทุกวันไม่ลอกเลยจึ้งมาก! โบว์ชมพูคือละมุนสุดๆ เพื่อนทักทั้งห้องเลยค่ะ 🎀✨"</p>
+            <p class="text-xs text-slate-400 font-semibold">— @ployy.chm (สั่งซ้ำรอบที่ 3)</p>
+          </div>
+        </div>
+
+        <div class="stamp-card rotate-2 hover:rotate-0 transition-transform duration-300">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-sky-200 text-sky-900 text-xs font-bold shadow">⭐ Bestie Gift</div>
+          <div class="rounded-xl bg-gradient-to-br from-amber-50 to-pink-100 p-6 flex flex-col items-center justify-center min-h-[180px] gap-3">
+            <div class="flex gap-1">
+              <div class="charm-link metal-gold w-10 h-12 flex items-center justify-center font-display font-bold text-amber-950">B</div>
+              <div class="charm-link metal-gold w-10 h-12 flex items-center justify-center font-display font-bold text-amber-950">F</div>
+              <div class="charm-link metal-gold w-10 h-12 flex items-center justify-center font-display font-bold text-amber-950">F</div>
+              <div class="charm-link metal-gold w-10 h-12 flex items-center justify-center text-lg">🍒</div>
+            </div>
+            <span class="text-xs font-semibold text-amber-800 bg-white/80 px-3 py-1 rounded-full">Gold BFF Monogram</span>
+          </div>
+          <div class="pt-4 px-2 space-y-1.5">
+            <p class="text-sm text-slate-700 font-medium">"จัดเซ็ตเองในหน้า DIY สนุกสุดๆ ทำใส่คู่กับเพื่อนสนิท กล่องเหล็กคิวท์มากกก 🍒💛"</p>
+            <p class="text-xs text-slate-400 font-semibold">— @minnie_y2k</p>
+          </div>
+        </div>
+
+        <div class="stamp-card -rotate-1 hover:rotate-0 transition-transform duration-300">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-purple-200 text-purple-900 text-xs font-bold shadow">🧿 Lucky Vibe</div>
+          <div class="rounded-xl bg-gradient-to-br from-slate-100 to-purple-100 p-6 flex flex-col items-center justify-center min-h-[180px] gap-3">
+            <div class="flex gap-1">
+              <div class="charm-link metal-black w-10 h-12 flex items-center justify-center text-lg">🧿</div>
+              <div class="charm-link metal-black w-10 h-12 flex items-center justify-center text-lg">⚡</div>
+              <div class="charm-link metal-black w-10 h-12 flex items-center justify-center text-lg">🪐</div>
+              <div class="charm-link metal-black w-10 h-12 flex items-center justify-center text-lg">🍀</div>
+            </div>
+            <span class="text-xs font-semibold text-slate-800 bg-white/80 px-3 py-1 rounded-full">Cyber Black Lucky</span>
+          </div>
+          <div class="pt-4 px-2 space-y-1.5">
+            <p class="text-sm text-slate-700 font-medium">"สายสีดำด้านเท่มาก ใส่กับชาร์ม Evil Eye คือตัวแม่สายมู Gen Z ส่งไวมากด้วย!"</p>
+            <p class="text-xs text-slate-400 font-semibold">— @khao.cyber</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ & Modern Footer -->
+  <footer class="pt-16 pb-10 px-4 bg-white/80 backdrop-blur border-t border-coquette-pink/40">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-coquette-pink/30">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="font-display font-extrabold text-3xl text-chrome-pink">CHARM ME</span>
+          <span class="text-xl">🎀</span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          แบรนด์กำไลอิตาลีชาร์ม (Italian Charm Bracelet) สำหรับคนรุ่นใหม่ที่อยากเล่าเรื่องราวผ่านเครื่องประดับ ทุกชิ้นคัดสรรจากสแตนเลสเกรด 316L แข็งแรง ทนทาน โดนน้ำได้ 100%
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button onclick="openGeneralLine()" class="px-4 py-2 rounded-full btn-glossy text-white text-xs font-bold transition-colors cursor-pointer">LINE OA: @nek23115</button>
+          <a href="#home" class="px-4 py-2 rounded-full bg-coquette-light/60 hover:bg-coquette-hot hover:text-white text-coquette-berry text-xs font-bold transition-colors">IG: @charmme.th</a>
+          <a href="#home" class="px-4 py-2 rounded-full bg-coquette-light/60 hover:bg-coquette-hot hover:text-white text-coquette-berry text-xs font-bold transition-colors">TikTok</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-3">
+        <h3 class="font-display font-bold text-lg text-slate-800 mb-3">คำถามที่พบบ่อย (FAQ)</h3>
+
+        <div class="faq-item rounded-2xl border border-coquette-pink/40 bg-white overflow-hidden">
+          <button class="faq-btn w-full px-5 py-3.5 text-left flex items-center justify-between font-semibold text-sm text-slate-700 cursor-pointer">
+            <span>📏 วิธีวัดขนาดข้อมือ เลือกไซส์ไหนดี?</span>
+            <span class="faq-icon text-coquette-hot font-bold text-lg transition-transform">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600">
+            ใช้สายวัดพันรอบข้อมือแบบพอดีแล้วบวกเพิ่ม 1-1.5 ซม. ค่ะ: ไซส์ S (15cm = 16 ข้อ), ไซส์ M (17cm = 18 ข้อ มาตรฐานยอดฮิต), ไซส์ L (19cm = 20 ข้อ) สามารถถอดเพิ่ม-ลดข้อเองได้ง่ายๆ!
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-coquette-pink/40 bg-white overflow-hidden">
+          <button class="faq-btn w-full px-5 py-3.5 text-left flex items-center justify-between font-semibold text-sm text-slate-700 cursor-pointer">
+            <span>💧 โดนน้ำ ใส่อาบน้ำ หรือฉีดน้ำหอมได้ไหม?</span>
+            <span class="faq-icon text-coquette-hot font-bold text-lg transition-transform">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600">
+            ได้ 100% ค่ะ! ตัวสายและชาร์มทำจากสแตนเลสแท้ 316L ไม่เป็นสนิม ไม่ลอกไม่ดำ ใส่อาบน้ำ ล้างมือ ไปทะเลได้สบายๆ เลย
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-coquette-pink/40 bg-white overflow-hidden">
+          <button class="faq-btn w-full px-5 py-3.5 text-left flex items-center justify-between font-semibold text-sm text-slate-700 cursor-pointer">
+            <span>🛍️ สั่งซื้อยังไง?</span>
+            <span class="faq-icon text-coquette-hot font-bold text-lg transition-transform">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600">
+            เลือกเซ็ตที่ชอบหรือออกแบบกำไลในหน้า DIY Studio แล้วกดปุ่ม "สั่งซื้อผ่าน LINE OA" ได้เลยค่ะ แอดมินจะสรุปยอดและส่ง QR Code ชำระเงินให้ในแชททันที!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <p>© 2026 CHARM ME Thailand. All rights reserved.</p>
+      <p>Made with 💖 for Gen-Z Charm Lovers</p>
+    </div>
+  </footer>
+
+  <!-- Floating LINE OA Button (กดแอดไลน์ได้จากทุกจุดของเว็บ) -->
+  <button onclick="openGeneralLine()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-5 py-3.5 rounded-full btn-glossy text-white font-bold text-sm shadow-xl hover:scale-105 transition-all cursor-pointer">
+    <span class="text-lg">💬</span>
+    <span>สั่งซื้อ / แอด LINE</span>
+  </button>
+
+  <!-- Direct-to-LINE Order Modal (รองรับทั้งมือถือ + QR สำหรับคอม) -->
+  <div id="line-order-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-[2rem] max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl border-2 border-coquette-pink relative space-y-4">
+      <button onclick="closeLineModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-coquette-light/60 hover:bg-coquette-hot hover:text-white text-coquette-berry font-bold cursor-pointer transition-colors">✕</button>
+
+      <!-- Header -->
+      <div class="text-center space-y-1 pt-1">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-[#06C755] text-xs font-bold">LINE Official Account</span>
+        <h3 id="line-modal-title" class="font-display font-bold text-xl sm:text-2xl text-slate-800">💬 สั่งซื้อผ่าน LINE OA</h3>
+        <p class="text-xs text-slate-500">แอดไลน์ร้าน <strong class="text-[#06C755]" id="line-id-display">@nek23115</strong> เพื่อส่งออเดอร์และรับ QR ชำระเงินจากแอดมิน</p>
+      </div>
+
+      <!-- QR Code (สแกนจากหน้าจอคอมได้ทันที) -->
+      <div class="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50/70 to-pink-50/50 border border-emerald-200/70">
+        <!-- หากมีรูป QR ของร้านเอง สามารถเปลี่ยน src เป็น img/line-qr.jpg ได้เลย -->
+        <img id="line-qr-img" src="" alt="LINE OA QR Code" class="w-40 h-40 rounded-xl bg-white p-2 shadow-sm border border-slate-100" />
+        <span class="text-[11px] text-slate-500 mt-2">📱 เปิดบนคอม? หยิบมือถือสแกน QR เพื่อแอดไลน์ได้เลย</span>
+      </div>
+
+      <!-- Order Summary Preview -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-slate-600">ข้อความที่จะส่งให้แอดมิน:</label>
+          <button onclick="copyCurrentOrder()" class="text-xs font-semibold text-coquette-hot hover:underline cursor-pointer">📋 คัดลอกข้อความ</button>
+        </div>
+        <textarea id="line-order-preview" rows="5" readonly class="w-full p-3 rounded-xl bg-slate-50 border border-coquette-pink/40 text-xs text-slate-700 leading-relaxed focus:outline-none resize-none"></textarea>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="space-y-2 pt-1">
+        <button onclick="goToLineChat()" class="w-full py-3.5 rounded-full btn-glossy text-white font-bold text-sm sm:text-base shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
+          <span>💬 เปิดแชท LINE OA ทันที</span>
+        </button>
+        <p class="text-[11px] text-center text-slate-400">
+          ระบบจะคัดลอกข้อความให้อัตโนมัติ กดวางส่งในแชทได้เลยค่ะ
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>

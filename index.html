@@ -141,53 +141,24 @@
         </div>
       </div>
 
-      <!-- Right 3D Interactive Showcase -->
+      <!-- Real WebGL 3D Product Viewer -->
       <div class="lg:col-span-6 flex justify-center">
-        <div id="hero-tilt-card" class="tilt-card relative w-full max-w-lg glass-panel rounded-[2.25rem] p-6 sm:p-8">
-          <div class="absolute -top-4 -right-2 sm:-right-5 px-4 py-2 rounded-2xl bg-gradient-to-r from-coquette-hot to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg rotate-6 z-20">
-            💧 กันน้ำ 100% ไม่ลอก!
+        <div id="hero-tilt-card" class="relative w-full max-w-lg glass-panel rounded-[2.25rem] p-5 sm:p-7">
+          <div class="absolute -top-4 -right-2 sm:-right-5 px-4 py-2 rounded-2xl bg-gradient-to-r from-coquette-hot to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg rotate-6 z-20">💧 กันน้ำ 100% ไม่ลอก!</div>
+          <div class="absolute -bottom-4 -left-2 sm:-left-5 px-4 py-2 rounded-2xl bg-white border-2 border-coquette-hot text-coquette-berry text-xs sm:text-sm font-bold shadow-lg -rotate-6 z-20">✨ เริ่มต้น ฿29 / ชิ้น</div>
+          <div class="flex items-center justify-between mb-3 relative z-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-coquette-berry/70">3D Product Experience</span>
+            <span class="px-2.5 py-1 rounded-full bg-coquette-light/70 text-coquette-berry text-xs font-semibold">316L Stainless Steel</span>
           </div>
-          <div class="absolute -bottom-4 -left-2 sm:-left-5 px-4 py-2 rounded-2xl bg-white border-2 border-coquette-hot text-coquette-berry text-xs sm:text-sm font-bold shadow-lg -rotate-6 z-20">
-            ✨ เริ่มต้น ฿29 / ชิ้น
+          <div id="bracelet-viewer" class="bracelet-viewer" aria-label="โมเดลกำไล Italian Charm Bracelet แบบสามมิติ ลากเพื่อหมุน ซูมด้วยล้อเมาส์หรือ pinch">
+            <div class="viewer-loading" id="viewer-loading"><span class="viewer-spinner"></span><span>กำลังเตรียมโมเดล 3D...</span></div>
+            <div class="viewer-error" id="viewer-error" hidden>ไม่สามารถเปิด WebGL ได้ กรุณาใช้ Chrome หรือ Edge เวอร์ชันล่าสุด</div>
           </div>
-
-          <div class="flex items-center justify-between mb-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-coquette-berry/70">Live 3D Preview</span>
-            <span class="px-2.5 py-1 rounded-full bg-coquette-light/70 text-coquette-berry text-xs font-semibold">Signature Stack</span>
+          <div class="flex items-center justify-between gap-3 mt-3 relative z-10">
+            <p class="text-[11px] text-slate-500">ลากเพื่อหมุน · Scroll / Pinch เพื่อซูม</p>
+            <button id="bracelet-reset-view" type="button" class="px-3 py-1.5 rounded-full bg-white/80 border border-coquette-pink/60 text-coquette-berry text-xs font-semibold hover:bg-coquette-light/60 transition">รีเซ็ตมุมมอง ↺</button>
           </div>
-
-          <div class="space-y-4 py-4">
-            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-pink-100/70 via-white/80 to-pink-100/70 border border-white shadow-inner overflow-hidden">
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🎀</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🍒</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">💖</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">⭐</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🌸</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🎀</div>
-            </div>
-
-            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-amber-50/80 via-white/80 to-amber-50/80 border border-white shadow-inner overflow-hidden translate-x-2">
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">C</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">H</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">A</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">R</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">M</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center text-xl">🧿</div>
-            </div>
-
-            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-rose-100/70 via-white/80 to-rose-100/70 border border-white shadow-inner overflow-hidden -translate-x-2">
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🦋</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">👑</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🪩</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🌹</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🍀</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🪐</div>
-            </div>
-          </div>
-
-          <p class="text-center text-xs text-slate-500 mt-4">
-            ✨ ออกแบบเสร็จกดส่งลายให้แอดมินทาง LINE OA ได้ทันที!
-          </p>
+          <p class="text-center text-[10px] text-coquette-berry/60 mt-2">หมุนดูข้อต่อ ขอบโลหะ และด้านหลังได้รอบ 360°</p>
         </div>
       </div>
     </div>
@@ -513,6 +484,215 @@
   </div>
 
   <!-- Main Application Script -->
+  <script>
+    window.addEventListener('error', (event) => {
+      const loading = document.getElementById('viewer-loading');
+      const errorBox = document.getElementById('viewer-error');
+      if (loading && loading.isConnected && event.target?.tagName === 'SCRIPT') {
+        loading.remove();
+        if (errorBox) {
+          errorBox.hidden = false;
+          errorBox.textContent = 'โหลดโมดูล 3D ไม่สำเร็จ กรุณาเปิดผ่าน Local Server และตรวจสอบอินเทอร์เน็ต';
+        }
+      }
+    }, true);
+    window.addEventListener('unhandledrejection', (event) => {
+      const loading = document.getElementById('viewer-loading');
+      const errorBox = document.getElementById('viewer-error');
+      if (loading && loading.isConnected) {
+        loading.remove();
+        if (errorBox) {
+          errorBox.hidden = false;
+          errorBox.textContent = 'โหลดโมเดล 3D ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตหรือเปิดผ่าน Local Server';
+        }
+      }
+    });
+  </script>
   <script src="script.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const host = document.getElementById('bracelet-viewer');
+    const loading = document.getElementById('viewer-loading');
+    const errorBox = document.getElementById('viewer-error');
+    if (host) {
+      try {
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#fff9fc');
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+        camera.position.set(0, 3.2, 8.8);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.domElement.setAttribute('aria-hidden', 'true');
+        host.appendChild(renderer.domElement);
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const env = new RoomEnvironment();
+        scene.environment = pmrem.fromScene(env, 0.04).texture;
+        env.dispose();
+        pmrem.dispose();
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xc9b8c4, 2.0));
+        const key = new THREE.DirectionalLight(0xffffff, 3.2);
+        key.position.set(-4, 7, 6); key.castShadow = true; scene.add(key);
+        const strip = new THREE.DirectionalLight(0xffd7e9, 2.0);
+        strip.position.set(5, 2, -4); scene.add(strip);
+        const fill = new THREE.PointLight(0xffffff, 22, 18);
+        fill.position.set(0, -3, 5); scene.add(fill);
+
+        const silver = new THREE.MeshPhysicalMaterial({
+          color: 0xdce1e8, metalness: 1, roughness: 0.16,
+          clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.8
+        });
+        const brightSilver = new THREE.MeshPhysicalMaterial({
+          color: 0xf8fbff, metalness: 1, roughness: 0.11,
+          clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 2.1
+        });
+        const darkSilver = new THREE.MeshStandardMaterial({ color: 0x68727e, metalness: 0.95, roughness: 0.24 });
+
+        // Beveled, solid metal link geometry (not a flat image or emoji).
+        function roundedLinkGeometry(width, height, depth) {
+          const w = width / 2, h = height / 2, r = 0.075;
+          const shape = new THREE.Shape();
+          shape.moveTo(-w + r, -h); shape.lineTo(w - r, -h);
+          shape.quadraticCurveTo(w, -h, w, -h + r);
+          shape.lineTo(w, h - r); shape.quadraticCurveTo(w, h, w - r, h);
+          shape.lineTo(-w + r, h); shape.quadraticCurveTo(-w, h, -w, h - r);
+          shape.lineTo(-w, -h + r); shape.quadraticCurveTo(-w, -h, -w + r, -h);
+          const geo = new THREE.ExtrudeGeometry(shape, {
+            depth, bevelEnabled: true, bevelSegments: 4,
+            steps: 1, bevelSize: 0.035, bevelThickness: 0.035, curveSegments: 8
+          });
+          geo.center();
+          return geo;
+        }
+
+        const bracelet = new THREE.Group();
+        scene.add(bracelet);
+        const count = 24;
+        const radiusX = 3.15, radiusY = 1.52;
+        const linkGeo = roundedLinkGeometry(0.76, 0.62, 0.20);
+        const faceGeo = roundedLinkGeometry(0.57, 0.43, 0.025);
+        const pinGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.68, 16);
+
+        for (let i = 0; i < count; i++) {
+          const t = (i / count) * Math.PI * 2;
+          const x = radiusX * Math.cos(t);
+          const y = radiusY * Math.sin(t);
+          const tangent = Math.atan2(radiusY * Math.cos(t), -radiusX * Math.sin(t));
+          const link = new THREE.Group();
+          link.position.set(x, y, 0);
+          link.rotation.z = tangent;
+          const shell = new THREE.Mesh(linkGeo, silver);
+          shell.castShadow = true; shell.receiveShadow = true;
+          link.add(shell);
+          const face = new THREE.Mesh(faceGeo, i % 4 === 0 ? brightSilver : silver);
+          face.position.z = 0.125;
+          link.add(face);
+          // Fine side rails create the characteristic framed Italian-link edge.
+          for (const side of [-1, 1]) {
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.49, 0.045), brightSilver);
+            rail.position.set(side * 0.285, 0, 0.155);
+            link.add(rail);
+          }
+          // Small dark seam and hinge pin between neighboring links.
+          const seam = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.54, 0.035), darkSilver);
+          seam.position.set(0.375, 0, 0.105);
+          link.add(seam);
+          bracelet.add(link);
+        }
+
+        // Inner hinge spine follows the oval and gives the bracelet real thickness from rear angles.
+        const curvePts = [];
+        for (let i = 0; i <= 160; i++) {
+          const t = (i / 160) * Math.PI * 2;
+          curvePts.push(new THREE.Vector3(radiusX * Math.cos(t), radiusY * Math.sin(t), -0.13));
+        }
+        const spine = new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts), 160, 0.075, 10, true), darkSilver
+        );
+        bracelet.add(spine);
+
+        // Low, soft studio ground shadow.
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(13, 8),
+          new THREE.ShadowMaterial({ opacity: 0.13 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -2.05;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.065;
+        controls.enablePan = false;
+        controls.minDistance = 5.2;
+        controls.maxDistance = 13;
+        controls.minPolarAngle = 0.18;
+        controls.maxPolarAngle = Math.PI - 0.18;
+        controls.target.set(0, 0, 0);
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.65;
+        controls.update();
+        controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+        function resize() {
+          const width = host.clientWidth;
+          const height = host.clientHeight;
+          if (!width || !height) return;
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          renderer.setSize(width, height, false);
+        }
+        const resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(host);
+        resize();
+        loading?.remove();
+
+        document.getElementById('bracelet-reset-view')?.addEventListener('click', () => {
+          camera.position.set(0, 3.2, 8.8);
+          controls.target.set(0, 0, 0);
+          controls.autoRotate = true;
+          controls.update();
+        });
+
+        let frame;
+        const animate = () => {
+          frame = requestAnimationFrame(animate);
+          controls.update();
+          renderer.render(scene, camera);
+        };
+        animate();
+        window.addEventListener('pagehide', () => {
+          cancelAnimationFrame(frame);
+          resizeObserver.disconnect();
+          controls.dispose();
+          renderer.dispose();
+          linkGeo.dispose(); faceGeo.dispose(); pinGeo.dispose();
+        }, { once: true });
+      } catch (err) {
+        console.error('3D bracelet viewer failed:', err);
+        loading?.remove();
+        if (errorBox) errorBox.hidden = false;
+      }
+    }
+  </script>
 </body>
 </html>

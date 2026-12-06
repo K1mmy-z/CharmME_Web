@@ -513,20 +513,8 @@ function goToLineChat() {
 }
 
 /* ============================
-   3D TILT, FAQ & MOBILE MENU
+   FAQ & MOBILE MENU
    ============================ */
-const tiltCard = document.getElementById('hero-tilt-card');
-if (tiltCard) {
-  tiltCard.addEventListener('mousemove', (e) => {
-    const rect = tiltCard.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    tiltCard.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
-  });
-  tiltCard.addEventListener('mouseleave', () => {
-    tiltCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-  });
-}
 
 function toggleMobileMenu() {
   document.getElementById('mobile-menu')?.classList.toggle('hidden');

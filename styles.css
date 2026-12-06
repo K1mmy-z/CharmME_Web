@@ -171,3 +171,54 @@
     #toast-container {
       pointer-events: none;
     }
+
+    /* 3D Bracelet Studio Viewer */
+.bracelet-viewer {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: 1.5rem;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fff4f9 62%, #ffe6f2 100%);
+  border: 1px solid rgba(255, 179, 217, 0.45);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.bracelet-viewer:active {
+  cursor: grabbing;
+}
+
+@media (min-width: 640px) {
+  .bracelet-viewer {
+    height: 370px;
+  }
+}
+
+.viewer-loading,
+.viewer-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: #c2185b;
+  background: rgba(255, 248, 251, 0.88);
+  z-index: 5;
+}
+
+.viewer-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #ffd6ea;
+  border-top-color: #ff5ca8;
+  border-radius: 9999px;
+  animation: viewerSpin 0.8s linear infinite;
+}
+
+@keyframes viewerSpin {
+  to { transform: rotate(360deg); }
+}

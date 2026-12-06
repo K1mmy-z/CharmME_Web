@@ -141,55 +141,26 @@
         </div>
       </div>
 
-      <!-- Right 3D Interactive Showcase -->
-      <div class="lg:col-span-6 flex justify-center">
-        <div id="hero-tilt-card" class="tilt-card relative w-full max-w-lg glass-panel rounded-[2.25rem] p-6 sm:p-8">
-          <div class="absolute -top-4 -right-2 sm:-right-5 px-4 py-2 rounded-2xl bg-gradient-to-r from-coquette-hot to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg rotate-6 z-20">
-            💧 กันน้ำ 100% ไม่ลอก!
-          </div>
-          <div class="absolute -bottom-4 -left-2 sm:-left-5 px-4 py-2 rounded-2xl bg-white border-2 border-coquette-hot text-coquette-berry text-xs sm:text-sm font-bold shadow-lg -rotate-6 z-20">
-            ✨ เริ่มต้น ฿29 / ชิ้น
-          </div>
-
-          <div class="flex items-center justify-between mb-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-coquette-berry/70">Live 3D Preview</span>
-            <span class="px-2.5 py-1 rounded-full bg-coquette-light/70 text-coquette-berry text-xs font-semibold">Signature Stack</span>
-          </div>
-
-          <div class="space-y-4 py-4">
-            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-pink-100/70 via-white/80 to-pink-100/70 border border-white shadow-inner overflow-hidden">
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🎀</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🍒</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">💖</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">⭐</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🌸</div>
-              <div class="charm-link metal-silver w-11 h-14 flex items-center justify-center text-xl">🎀</div>
+      <!-- Real WebGL 3D Product Viewer -->
+            <div class="lg:col-span-6 flex justify-center">
+              <div id="hero-tilt-card" class="relative w-full max-w-lg glass-panel rounded-[2.25rem] p-5 sm:p-7">
+                <div class="absolute -top-4 -right-2 sm:-right-5 px-4 py-2 rounded-2xl bg-gradient-to-r from-coquette-hot to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg rotate-6 z-20">💧 กันน้ำ 100% ไม่ลอก!</div>
+                <div class="absolute -bottom-4 -left-2 sm:-left-5 px-4 py-2 rounded-2xl bg-white border-2 border-coquette-hot text-coquette-berry text-xs sm:text-sm font-bold shadow-lg -rotate-6 z-20">✨ เริ่มต้น ฿29 / ชิ้น</div>
+                <div class="flex items-center justify-between mb-3 relative z-10">
+                  <span class="text-xs font-bold uppercase tracking-widest text-coquette-berry/70">3D Product Experience</span>
+                  <span class="px-2.5 py-1 rounded-full bg-coquette-light/70 text-coquette-berry text-xs font-semibold">316L Stainless Steel</span>
+                </div>
+                <div id="bracelet-viewer" class="bracelet-viewer" aria-label="โมเดลกำไล Italian Charm Bracelet แบบสามมิติ ลากเพื่อหมุน ซูมด้วยล้อเมาส์หรือ pinch">
+                  <div class="viewer-loading" id="viewer-loading"><span class="viewer-spinner"></span><span>กำลังเตรียมโมเดล 3D...</span></div>
+                  <div class="viewer-error" id="viewer-error" hidden>ไม่สามารถเปิด WebGL ได้ กรุณาใช้ Chrome หรือ Edge เวอร์ชันล่าสุด</div>
+                </div>
+                <div class="flex items-center justify-between gap-3 mt-3 relative z-10">
+                  <p class="text-[11px] text-slate-500">ลากเพื่อหมุน · Scroll / Pinch เพื่อซูม</p>
+                  <button id="bracelet-reset-view" type="button" class="px-3 py-1.5 rounded-full bg-white/80 border border-coquette-pink/60 text-coquette-berry text-xs font-semibold hover:bg-coquette-light/60 transition">รีเซ็ตมุมมอง ↺</button>
+                </div>
+                <p class="text-center text-[10px] text-coquette-berry/60 mt-2">หมุนดูข้อต่อ ขอบโลหะ และด้านหลังได้รอบ 360°</p>
+              </div>
             </div>
-
-            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-amber-50/80 via-white/80 to-amber-50/80 border border-white shadow-inner overflow-hidden translate-x-2">
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">C</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">H</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">A</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">R</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center font-display font-extrabold text-amber-950 text-lg">M</div>
-              <div class="charm-link metal-gold w-11 h-14 flex items-center justify-center text-xl">🧿</div>
-            </div>
-
-            <div class="flex items-center justify-center gap-1 p-2.5 rounded-2xl bg-gradient-to-r from-rose-100/70 via-white/80 to-rose-100/70 border border-white shadow-inner overflow-hidden -translate-x-2">
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🦋</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">👑</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🪩</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🌹</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🍀</div>
-              <div class="charm-link metal-rosegold w-11 h-14 flex items-center justify-center text-xl">🪐</div>
-            </div>
-          </div>
-
-          <p class="text-center text-xs text-slate-500 mt-4">
-            ✨ ออกแบบเสร็จกดส่งลายให้แอดมินทาง LINE OA ได้ทันที!
-          </p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -514,5 +485,14 @@
 
   <!-- Main Application Script -->
   <script src="script.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="bracelet3d.js"></script>
 </body>
 </html>

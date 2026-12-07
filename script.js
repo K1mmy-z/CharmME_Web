@@ -1,7 +1,7 @@
 /* ============================
    CONFIG: LINE OA
    ============================ */
-const LINE_OA_ID = '@nek23115';
+const LINE_OA_ID = '@170vfyyp';
 
 /* ============================
    DATA: CHARMS & PRODUCTS
@@ -396,14 +396,13 @@ document.querySelectorAll('.shop-filter-btn').forEach((btn) => {
    ============================ */
 function setupLineQR() {
   const cleanId = LINE_OA_ID.trim();
-  const addFriendUrl = `https://line.me/R/ti/p/${cleanId}`;
 
   const idDisplay = document.getElementById('line-id-display');
   if (idDisplay) idDisplay.textContent = cleanId;
 
   const qrImg = document.getElementById('line-qr-img');
   if (qrImg) {
-    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(addFriendUrl)}`;
+    qrImg.src = 'image/LineQRcode.jpg';
   }
 }
 
